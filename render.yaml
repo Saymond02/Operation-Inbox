@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: operation-inbox
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    # `npm run seed` is idempotent (skips if the DB already has rows), so it's safe to run
+    # on every boot — this also means the demo data survives a free-tier disk reset.
+    startCommand: npm run seed && npm start
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: BASIC_AUTH_USER
+        sync: false
+      - key: BASIC_AUTH_PASSWORD
+        sync: false
+      - key: SLACK_WEBHOOK_URL
+        sync: false
+      - key: DIGEST_CRON_SCHEDULE
+        value: "0 18 * * *"
